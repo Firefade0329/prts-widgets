@@ -1,0 +1,44 @@
+[
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:ArkSign",
+  "title": "refactor(ArkSign): 签名生成改用设计系统，手机上也能导入数据",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改签名生成，和同批其他 PR 互不依赖。\n\n- 手机和桌面合成一套布局，改用设计系统组件。\n- 修复：新皮肤的手机上「数据获取」整块被隐藏，没法导入数据。\n- 导入失败的原因写在输入框下面，不再是几秒就消失的提示；导入和生成图片时按钮显示加载中。\n- 筛选没有结果时，可以一键清除筛选。\n- 不再加载 naive-ui，JS（gzip）从 429KB 降到 275KB。\n\n`useWidgetLayout.ts` 在用到它的几个小部件 PR 里内容相同，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。森空岛账号数据是占位内容，没有用真实账号导入过。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/ArkSign-390.webp)\n\n**桌面 1280px**\n\n![桌面改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/ArkSign-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:AudioPlayerV2",
+  "title": "refactor(AudioPlayerV2): 播放器改用设计系统，工具区随宽度换行",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改音频播放器，和同批其他 PR 互不依赖。\n\n- 改用设计系统组件；宽度不够时，工具区整组换到下一行。\n- wav / mp3 从下拉改成并排的两个按钮。\n- 进度条左侧填主色，系统开了高对比度模式时改用系统色。\n- 不再加载 naive-ui，JS（gzip）从 305KB 降到 159KB。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。音频是占位文件。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/AudioPlayerV2-390.webp)\n\n**桌面 1280px**\n\n![桌面改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/AudioPlayerV2-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:CVList",
+  "title": "refactor(CVList): 配音一览改用设计系统，一位声优一行",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改配音一览，和同批其他 PR 互不依赖。\n\n- 一位声优一行：桌面上名字在左、头像在右，手机上名字在头像上方。\n- 头像带干员名，没加载出来时也能看出是谁。\n- 修复：从 `#语言：声优` 链接跳过来时，名字里有空格或以数字开头也能定位；页眉不再挡住名字。\n- 数据和皮肤样式同时开始加载。\n- 不再加载 naive-ui，JS（gzip）从 301KB 降到 147KB。\n\n`useWidgetLayout.ts` 在用到它的几个小部件 PR 里内容相同，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/CVList-390.webp)\n\n**桌面 1280px**\n\n![桌面改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/CVList-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:SkinGalleryV2",
+  "title": "refactor(SkinGallery): 时装回廊改用设计系统，手机上一排三张",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改时装回廊，和同批其他 PR 互不依赖。\n\n- 改用设计系统组件；手机上时装卡片一排三张，原来是两张。\n- 加载时先按最终排版占好位置，切换宣传图时页面不再跳动。\n- 品牌页的上一张、下一张和选图合成一行。\n- 旧皮肤上品牌标题不再变成衬线字。\n\n`useWidgetLayout.ts` 在用到它的几个小部件 PR 里内容相同，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/SkinGalleryV2-390.webp)\n\n**桌面 1280px**\n\n![桌面改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/SkinGalleryV2-1280.webp)\n\n**品牌页，手机 390px**\n\n![品牌页改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/SkinGalleryV2-brand-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:XbMapViewer",
+  "title": "refactor(XbMapViewer): 生息演算地图改用设计系统，手机上也能放大查看",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改生息演算地图，和同批其他 PR 互不依赖。\n\n- 手机上也能放大查看：格子至少 28px，放不下时在弹窗里横向滑动。原来手机上没有这个按钮。\n- 图标和格子边框跟着地图宽度变，窗口缩放、侧栏收起后不会错位。\n- 加载时按地图的宽高比占位。\n- 地块配色仍由 `微件:XbMapViewer/style` 控制，类名没改。\n- 不再加载 naive-ui，JS（gzip）从 295KB 降到 141KB。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**（为了显示「放大查看」，把地图数据加宽到了 25 列以上）\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/XbMapViewer-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:PenguinWidget",
+  "title": "refactor(PenguinWidget): 掉落数据改用设计系统按钮组，窄屏按自身宽度排布",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #560，只改企鹅数据，和同批其他 PR 互不依赖。\n\n- 服务器和关卡类型换成设计系统的按钮组，放得下时并排，手机上各占一行。\n- 数据框去掉圆角和阴影，边框改用设计系统的颜色。\n- 不再加载 naive-ui，JS（gzip）从 294KB 降到 140KB。\n\n`useWidgetLayout.ts` 在用到它的几个小部件 PR 里内容相同，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。用线上皮肤样式在本地拼的页面看过 Arknights（320 到 1280px）、Vector 2022、Minerva 的亮色和暗色，以及旧版 Vector（1280px），没有横向溢出；Firefox 162 和 WebKitGTK 2.52 也跑过。企鹅物流的页面是占位内容，没有连真实服务。没在线上页面、真的 Safari 和 iOS 上试过。\n\n**手机 390px**\n\n![手机改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/PenguinWidget-390.webp)\n\n**桌面 1280px**\n\n![桌面改动前后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/af345ad767ca93a68a4b840f62112035269d6a22/.pr-images/split/PenguinWidget-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN5tFskW4xfTDemAmsU\n"
+ }
+]
