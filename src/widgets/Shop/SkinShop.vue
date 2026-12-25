@@ -91,8 +91,9 @@ const goods = computed(() =>
 
 .skin-shop-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 132px);
-  gap: var(--ak-space-6) var(--ak-space-4);
+  // 124px 刚好放得下一行「开始 2026-01-01 16:00」
+  grid-template-columns: repeat(auto-fill, 124px);
+  gap: var(--ak-space-5) var(--ak-space-3);
 
   // 手机排布：按宽度均分，一排放得下三件
   .skin-shop--narrow & {
