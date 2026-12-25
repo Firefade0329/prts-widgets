@@ -172,7 +172,7 @@ const srcplay = getImagePath("情报处理室_播放按钮.png");
 .ml-memory__new {
   width: 100%;
   margin: var(--ak-space-1) 0;
-  background: #fb923c;
+  background: var(--ak-orange-500);
   color: #fff;
   text-align: center;
 }
