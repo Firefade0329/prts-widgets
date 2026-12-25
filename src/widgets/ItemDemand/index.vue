@@ -77,7 +77,7 @@ const narrow = computed(() => width.value < NARROW);
 const cols = computed(() => {
   if (!Number.isFinite(width.value)) return 6;
   const room = narrow.value ? width.value : width.value - TIER_HEAD;
-  return Math.max(2, Math.floor(room / (narrow.value ? 110 : 150)));
+  return Math.max(1, Math.floor(room / (narrow.value ? 110 : 150)));
 });
 
 interface TierView extends Tier {
