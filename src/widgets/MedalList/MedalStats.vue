@@ -53,7 +53,7 @@ const { theme } = useTheme();
       </div>
     </template>
     <NConfigProvider preflight-style-disabled :theme="theme">
-      <div class="grid mt-3 gap-4 <lg:grid-cols-2 lg:grid-cols-4">
+      <div class="grid mt-3 gap-4 <sm:grid-cols-2 sm:grid-cols-4">
         <div v-for="(value, key) in statsData" :key="key">
           <NStatistic :label="value.name" :tabular-nums="true">
             <NNumberAnimation
