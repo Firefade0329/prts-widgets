@@ -1,0 +1,72 @@
+[
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:MedalList",
+  "title": "refactor(MedalList): 蚀刻章统计改用设计系统组件，卡片改直角",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n光荣之路按 [PRTS Design](https://github.com/MooncellWiki/prts-design) 调整。拆自 #558。\n\n- 蚀刻章统计换成设计系统组件，不再加载 naive-ui，JS（gzip）从约 270KB 降到约 125KB。数字滚动动画去掉了。\n- 蚀刻章的圆角标签和发光去掉，改成直角。绝版章的标题和其他章一样，靠「绝版」标签区分。\n- 能点的标签改成按钮，可以用键盘操作；图标按钮有了读屏名称。\n- 修正 Minerva 手机版改掉的段落和标题样式。\n\n两个提交：先换统计，再改卡片。\n\n**检查**：类型检查、lint、测试、构建通过。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![蚀刻章](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/medal-list.webp)\n![蚀刻章统计](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/medal-stats.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:MemoryList",
+  "title": "style(MemoryList): 去掉重复的页边距，密录卡片按自身宽度分栏",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n干员密录按 [PRTS Design](https://github.com/MooncellWiki/prts-design) 调整。拆自 #558。\n\n- 去掉和皮肤重复的页边距，左右边缘跟标题对齐。\n- 按小部件自己的宽度排一栏或两栏，不再看窗口宽度。\n- 边距、字号换成设计系统令牌。\n- 防抖改用 VueUse，不再引入 lodash-es。它和 naive-ui 打在同一个包里，所以 JS（gzip）从约 255KB 降到约 110KB。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![干员密录](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/memory-list-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:EquipList",
+  "title": "style(EquipList): 去掉重复的页边距，边距换成设计系统令牌",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n干员模组按 [PRTS Design](https://github.com/MooncellWiki/prts-design) 调整。拆自 #558。\n\n- 去掉和皮肤重复的页边距，左右边缘跟标题对齐。\n- 边距换成 `--ak-space-*`，测宽改用 `useWidgetLayout`，手机和表格的分档不变。\n\n`index.vue` 去掉了一层外壳，差异大多是缩进，隐藏空白改动看会很短。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![干员模组](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/equip-list-1280.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:StoryAssetExplorer",
+  "title": "fix(StoryAssetExplorer): 窄手机上角色分类页签不再撑宽整页",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #558。\n\n- 360px 宽的手机上，角色分类页签放不下时自己横滑，整页不再横向滚动。\n- 修正 Minerva 手机版下的表格、标题和弹窗宽度。\n- 边距和字号换成 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的令牌，数值不变；测宽改用 `useWidgetLayout`，分档不变。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![剧情资源 360px](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/story-asset-360.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:ItemList",
+  "title": "style(ItemList): 修正 Minerva 下的列表样式，边距换成设计系统令牌",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n道具一览按 [PRTS Design](https://github.com/MooncellWiki/prts-design) 调整。拆自 #558。\n\n- Minerva 手机版会把列表里的段落放大、把表格改成块级，这里改回设计稿的样子。\n- 手机上的筛选按钮去掉英文「Filter」。\n- 边距换成 `--ak-space-*`，数值不变；测宽改用 `useWidgetLayout`，分档不变。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Arknights 皮肤 1280px（2 倍屏）的初始画面，改前改后逐像素相同。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![道具一览，Minerva 390px](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/itemlist-minerva-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:CharList",
+  "title": "style(CharList): 修正 Minerva 下的卡片文字，边距换成设计系统令牌",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n干员一览按 [PRTS Design](https://github.com/MooncellWiki/prts-design) 调整。拆自 #558。\n\n- Minerva 手机版会把卡片里的特性、获取途径放大，这里改回设计稿的字号。\n- 边距换成 `--ak-space-*`，数值不变；测宽改用 `useWidgetLayout`，分档不变。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Arknights 皮肤 390 和 1280px（2 倍屏）的初始画面，改前改后逐像素相同。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![干员一览，Minerva 390px](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/charlist-minerva-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:EnemiesListV2",
+  "title": "style: 修正敌人一览、公招计算、后勤技能在 Minerva 下的文字，边距换成令牌",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\nEnemiesListV2、HrCalculator、BaseSkillList 三个小部件，改法相同，每个二三十行，所以放在一起。拆自 #558。\n\n- Minerva 手机版会放大能力说明、技能说明这些段落，给链接加圆角，这里改回设计稿的样子。\n- 边距换成 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的 `--ak-space-*`，数值不变；测宽改用 `useWidgetLayout`，分档不变。\n- 公招计算里 10px 的小字，低分屏上改成 12px，高分屏不变。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Arknights 皮肤 390 和 1280px（2 倍屏）的初始画面，改前改后逐像素相同。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![敌人一览和后勤技能，Minerva 390px](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/enemies-base-minerva-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:StageMap",
+  "title": "fix(StageMap): 修正 Minerva 下的出兵表和说明文字样式",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #558，只改了三个文件。\n\n- Minerva 在窄屏把正文表格改成 `display: block`，出兵表撑不满、表头吸顶失效，这里改回表格。\n- 随机出怪的说明文字不再被 Minerva 放大。\n- 测宽改用 `useWidgetLayout`，分档不变。\n\n和 #566 试着合并过，不冲突。\n\n`useWidgetLayout.ts` 是几个小部件共用的，每个用到它的 PR 都带同一份，合并顺序随意，不会冲突。\n\n**检查**：类型检查、lint、测试、构建通过。Chromium 里看过 Arknights、旧版 Vector、Vector 2022、Minerva 四个皮肤，Firefox 和 WebKitGTK 里看过 Arknights 皮肤，没有横向溢出。以上是用线上数据和皮肤样式在本地拼的页面，**没在线上试过**，也没在真的 Safari 和 iPhone 上试过。\n\n![关卡地图，Minerva 390px](https://raw.githubusercontent.com/Firefade0329/prts-widgets/523a6be8e1f6b04b6351f3d69406019027eb2040/.pr-images/stagemap-minerva-390.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:SpineViewer",
+  "title": "style: Spine 查看器、剧情导航、剧情播放器的边距和断点对齐设计系统",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n三个小部件的零散改动，加起来二十多行。拆自 #558。\n\n- SpineViewer、StoryNavigation：边距换成 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的 `--ak-space-*`，数值不变。\n- SpineViewer 的透明 GIF 提示、StoryNavigation 的关卡链接：不再被 Minerva 改掉字号和圆角。\n- StoryPlayer：控制栏收窄的断点从 608px 改成设计系统的 639px，只有这一行。\n\n768px 的断点不在这里改，见 #564。\n\n**检查**：类型检查、lint、测试、构建通过。前两个在 Arknights 皮肤 390 和 1280px 下，改前改后画面相同，所以没有附图。StoryPlayer 没有截图核对。本地测试，**没在线上试过**。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:style-conventions",
+  "title": "docs: 小部件的样式约定，测宽代码合成 useWidgetLayout",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #558 的公共部分。\n\n- `CONTRIBUTING.md` 加一节「样式约定」：边距、字号、字体用 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的令牌，按小部件自身宽度排布，断点只用 639 和 1119px。\n- `useWidgetLayout.ts`：把各小部件各写一遍的测宽代码合成一个函数，给出 `narrow`（窄于 640px）和 `cards`（窄于 1000px）两档。\n- 公用的列表工具条、结果条的间距换成令牌，数值不变。\n\n这个 PR 里还没有小部件用到 `useWidgetLayout`，用到它的在各小部件自己的 PR 里，每个都带同一份文件，合并顺序随意，不会冲突。约定写得不合适的地方可以直接改。\n\n**检查**：类型检查、lint、测试、构建通过。没有画面变化。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN8M8TDSuFoA6R9MBy8\n"
+ }
+]
