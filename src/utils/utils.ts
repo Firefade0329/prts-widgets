@@ -49,10 +49,6 @@ export function isMobile(): boolean {
     window.navigator.userAgent,
   );
 }
-export function isMobileSkin(): boolean {
-  if (!isClient) return false;
-  return !!document.querySelector("body")?.classList.contains("skin-minerva");
-}
 export function isFirefox(): boolean {
   return window.navigator.userAgent.includes("Firefox");
 }

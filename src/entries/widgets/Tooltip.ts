@@ -32,7 +32,7 @@ const DARK_THEME = "dark-border";
 // `.mc-tooltips` 里），MutationObserver 会因此反复扫到同一批节点，所以额外记一份。
 const mounted = new WeakSet<Element>();
 
-// 与 src/utils/theme.ts 的 isWikiNight 同义。这个入口在 <head> 里以固定文件名加载，
+// 与 src/utils/useHostTheme.ts 的 isWikiNight 同义。这个入口在 <head> 里以固定文件名加载，
 // 必须是自包含产物，不能引用会被打进 common chunk 的 src/utils/。
 function isWikiNight(): boolean {
   const { classList } = document.documentElement;

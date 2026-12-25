@@ -59,7 +59,7 @@ pnpm exec tsx scripts/dev/sync.ts <username> <password>
 - **边距**：`margin` / `padding` / `gap` 用 `--ak-space-1` … `--ak-space-24`（4px 一档），区块之间用 `--ak-space-section`。
   小部件的根节点不写外边距、左右内边距和最大宽度：页面两侧的留白由皮肤给，再写一层会叠成双份。
 - **字号**：用 `--ak-fs-*`，正文 `--ak-fs-body` / `--ak-fs-sm`，辅助文字 `--ak-fs-xs`。中文不小于 12px，确实要更小的写
-  `max(10px, var(--ak-fs-cjk-min))`，低分屏上会自动放大。
+  `max(10px, var(--ak-fs-cjk-min))`，低分屏上会自动放到 12px，高分屏仍是 10px。
 - **字体**：正文、表格、计数用 `--ak-font-body`（数字对齐加 `font-variant-numeric: tabular-nums`），
   拉丁标签用 `--ak-font-label`，路径和代码用 `--ak-font-mono`。不要自己写字体名。
 - **响应式**：小部件可能放在整页里，也可能放在半栏里，所以按自己的宽度排，不按窗口宽度：
@@ -75,8 +75,7 @@ pnpm exec tsx scripts/dev/sync.ts <username> <password>
   只有弹层、抽屉这类跟着窗口走的才用媒体查询，断点固定两个：`@media (max-width: 639px)` 和 `@media (max-width: 1119px)`，
   UnoCSS 里对应 `<sm:` 和 `<lg:`（没有 `md`）。390px 宽时页面不能横向滚动。
 
-- **还在用 naive-ui 的小部件**：把 `useTheme()` 返回的 `theme`、`themeOverrides` 都传给 `NConfigProvider`，
-  强调色、直角、字体和字号就跟设计系统一致，亮色暗色都管。新写的小部件不要再引入 naive-ui。
+- **不再用 naive-ui**：小部件都已换成设计系统组件，新写的不要再引入。它只剩剧情播放器的调试页在用。
 
 ## 测试
 
