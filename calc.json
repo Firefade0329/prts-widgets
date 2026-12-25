@@ -1,0 +1,30 @@
+[
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:GachaSimulatorV2",
+  "title": "refactor(GachaSimulatorV2): 改用 PRTS Design 组件",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #561，只改寻访模拟。\n\nnaive-ui 组件和 UnoCSS 换成 PRTS Design 的组件和令牌，抽卡逻辑没动。不再加载 naive-ui，这个小部件的 JS（gzip）从约 382KB 降到 228KB。\n\n**看得到的变化**\n\n- 手机上按钮排成两行，不再超出屏幕。\n- 次数、合成玉、源石改成数据卡，数字加千分位。\n- 数据读取失败时，按钮文字改成「重新读取」。\n\n新增的 `src/utils/useWidgetLayout.ts` 按小部件自己的宽度分档。拆出来的其他 PR 里有内容相同的一份，合并顺序随意，不会冲突。\n\n**检查**\n\n- 这个分支单独跑过 `pnpm lint`、`pnpm test`、`pnpm build`，都通过。\n- 本地页面里看过 390 到 1440px 的亮色和暗色，以及 Vector 旧版（只看 768px 以上，它没有手机排布）、Vector 2022、Minerva 三种皮肤和 Firefox、WebKitGTK，没有横向溢出。\n- 没在线上 wiki 和 Safari 真机上试过。卡池和概率用的是测试样本。\n\n![改前改后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/1824089d81870f25f232bf3e38134eba7e420b81/.pr-images/gacha.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN6ej4bNLpqsu5WfaZE\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:ISEvent",
+  "title": "refactor(ISEvent): 改用 PRTS Design 组件",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #561，只改集成战略事件。\n\nnaive-ui 组件和 UnoCSS 换成 PRTS Design 的组件和令牌，读取页面数据的方式没动。不再加载 naive-ui，这个小部件的 JS（gzip）从约 298KB 降到 143KB。\n\n**看得到的变化**\n\n- 事件卡占满正文宽度；宽屏时图在左、文字在右，选项并排。\n- 面包屑的下拉从悬停展开改成点 ▾ 展开，触屏也能用。\n- 系统开了「减弱动效」时，跳转不播滚动动画。\n\n事件卡仍固定暗色，因为正文里写死的强调色在白底上看不清。\n\n新增的 `src/utils/useWidgetLayout.ts` 按小部件自己的宽度分档。拆出来的其他 PR 里有内容相同的一份，合并顺序随意，不会冲突。\n\n**检查**\n\n- 这个分支单独跑过 `pnpm lint`、`pnpm test`、`pnpm build`，都通过。\n- 本地页面里看过 390 到 1440px 的亮色和暗色，以及 Vector 旧版（只看 768px 以上，它没有手机排布）、Vector 2022、Minerva 三种皮肤和 Firefox、WebKitGTK，没有横向溢出。\n- 没在线上 wiki 和 Safari 真机上试过。\n\n![改前改后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/1824089d81870f25f232bf3e38134eba7e420b81/.pr-images/isevent.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN6ej4bNLpqsu5WfaZE\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:SOExpCalc",
+  "title": "refactor(SOExpCalc): 改用 PRTS Design 组件",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #561，只改特勤经验计算。\n\nnaive-ui 组件和 UnoCSS 换成 PRTS Design 的组件和令牌，经验算法没动。不再加载 naive-ui，这个小部件的 JS（gzip）从约 304KB 降到 150KB。\n\n**看得到的变化**\n\n- 弹窗跟随页面明暗，原来固定暗色。\n- 经验环改成进度条。\n- 精英化等级用设计系统的阶段选择器，文字从「精英0/1/2」变成「E0/E1/E2」。\n- 系统开了「减弱动效」时，结果数字直接到位，不播动画。\n\n**检查**\n\n- 这个分支单独跑过 `pnpm lint`、`pnpm test`、`pnpm build`，都通过。\n- 本地页面里看过 390 到 1440px 的亮色和暗色，以及 Vector 旧版（只看 768px 以上，它没有手机排布）、Vector 2022、Minerva 三种皮肤和 Firefox、WebKitGTK，没有横向溢出。\n- 没在线上 wiki 和 Safari 真机上试过。\n\n![改前改后](https://raw.githubusercontent.com/Firefade0329/prts-widgets/1824089d81870f25f232bf3e38134eba7e420b81/.pr-images/soexp.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN6ej4bNLpqsu5WfaZE\n"
+ },
+ {
+  "repo": "MooncellWiki/prts-widgets",
+  "base": "main",
+  "head": "Firefade0329:prts-widgets:Shop",
+  "title": "refactor(Shop): 时装商店和高级凭证区改用 PRTS Design 令牌",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n拆自 #561，只改时装商店（SkinShop）和高级凭证区（HighShop）。两个小部件共用 `src/widgets/Shop/components/`，所以放在一起。\n\n边距、字号、颜色改用 PRTS Design 的令牌，去掉 UnoCSS。取数和价格计算没动。\n\n**看得到的变化**\n\n- 时装商店：手机上一排从两件变成三件；干员名和时装系列分两行，不再截断；没有在售时装时显示空状态。\n- 高级凭证区：排布不变，不限量商品的库存标记不再半透明。\n\n新增的 `src/utils/useWidgetLayout.ts` 按小部件自己的宽度分档。拆出来的其他 PR 里有内容相同的一份，合并顺序随意，不会冲突。\n\n**检查**\n\n- 这个分支单独跑过 `pnpm lint`、`pnpm test`、`pnpm build`，都通过。\n- 本地页面里看过 390 到 1440px 的亮色和暗色，以及 Vector 旧版（只看 768px 以上，它没有手机排布）、Vector 2022、Minerva 三种皮肤和 Firefox、WebKitGTK，没有横向溢出。\n- 没在线上 wiki 和 Safari 真机上试过。商店商品用的是测试样本。\n\n![时装商店](https://raw.githubusercontent.com/Firefade0329/prts-widgets/1824089d81870f25f232bf3e38134eba7e420b81/.pr-images/skin-shop.webp)\n![高级凭证区](https://raw.githubusercontent.com/Firefade0329/prts-widgets/1824089d81870f25f232bf3e38134eba7e420b81/.pr-images/high-shop.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN6ej4bNLpqsu5WfaZE\n"
+ }
+]
