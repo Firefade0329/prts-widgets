@@ -1,0 +1,9 @@
+[
+ {
+  "repo": "MooncellWiki/prts-design",
+  "base": "master",
+  "head": "Firefade0329:prts-design:claude/home-unify",
+  "title": "feat(home): 首页间距、字号集中配置，模块按自身宽度排布",
+  "body": "<!-- claude-projects-attribution: {\"github_login\":\"Firefade0329\"} -->\n\n来自 MooncellWiki/prts-widgets#563，按审核意见改提到这里。首页样式以本仓库的 `home.html` 为准，所以直接改设计稿和 `/patterns/home`，不再附粘贴用的 CSS。\n\n**看得到的变化**\n\n- 平板（640～1119px）：入口从 4 列 3 行改成 6 列 2 行，物资筹备排成一行，家具按卡宽自动排成几列。\n- 手机：亮点干员按宽度等分，360px 宽时一行 4 个；「未来七天」的开关和组名同一行；「关注 & 支持」按钮从 32px 加高到 36px。\n- 排期表的表头和「常时开放」在高分屏上只有 9～10px，统一到 12px。\n- 关卡或家具的数据清空时，不再留空面板。\n- Windows 高对比度模式下，「未来七天」原来是一张空表，现在能看出哪天开放。\n- 桌面的布局不变，只有间距和字号的细调。\n\n**其余改动**\n\n- 间距、字号换成 `--ak-space-*` 和 `--ak-fs-*`，各模块的列数、最小宽度收进开头的一组 `--mp-*` 变量，文档里有对照表。\n- 窗口断点只留 639 和 1119px。今日信息、近期新增改按自身宽度切换：1120px 的窗口带侧栏，正文反而比 960px 的窗口窄。\n\n线上首页在本地渲染的正文高度：768px 从 2646px 降到 2169px，360px 从 2955px 降到 2736px。\n\n**下游**：合并后，prts-wikibot 重跑 `build_mainpage_sandbox.py`、更新 `微件:Mpstyle/newskin` 才会在线上生效。脚本不用改；本地跑过，只有这个微件有变化，页面和模板逐字节不变。\n\n**检查**\n\n- `pnpm e2e --project=home`、`pnpm check:css-order`、`pnpm build:docs` 通过。\n- 把重新生成的微件放进线上首页的 HTML，在 Chromium、Firefox 162、WebKitGTK 2.52 里各看了 320～1920px 的 14 个宽度，没有横向溢出和文字截断，三个浏览器的行列数一致。\n- 没有在线上 wiki 和真正的 Safari 上试过。\n\n对比图是用线上首页的 HTML 在本地渲染的，部分图片用素材代替。\n\n![手机](https://raw.githubusercontent.com/Firefade0329/prts-widgets/465b4a21814841cbab65e6fb904d2435ab0f8a27/.pr-images/home-360.webp)\n![平板](https://raw.githubusercontent.com/Firefade0329/prts-widgets/465b4a21814841cbab65e6fb904d2435ab0f8a27/.pr-images/home-768.webp)\n![桌面](https://raw.githubusercontent.com/Firefade0329/prts-widgets/465b4a21814841cbab65e6fb904d2435ab0f8a27/.pr-images/home-1440.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01P8FKN7pi7UKTUsqS2AtxYH\n"
+ }
+]
