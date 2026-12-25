@@ -8,7 +8,7 @@ import {
   AkSpinner,
 } from "@mooncellwiki/prts-design-vue";
 import { useQuery } from "@pinia/colada";
-import { debounce } from "lodash-es";
+import { useDebounceFn } from "@vueuse/core";
 
 import { useHostTheme } from "@/utils/useHostTheme";
 import { useWidgetLayout } from "@/utils/useWidgetLayout";
@@ -81,7 +81,7 @@ function _calcMemory() {
     .sort(compareDate);
   pagination.page = 1;
 }
-const calcMemory = debounce(_calcMemory, 300);
+const calcMemory = useDebounceFn(_calcMemory, 300);
 
 const pagination = reactive({
   page: 1,
