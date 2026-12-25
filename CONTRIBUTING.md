@@ -72,10 +72,10 @@ pnpm exec tsx scripts/dev/sync.ts <username> <password>
   const { narrow, cards } = useWidgetLayout(root); // <640px 紧凑排版，<1000px 表格换成卡片
   ```
 
-  只有弹层、抽屉这类跟着窗口走的才用媒体查询，断点固定两个：`@media (max-width: 639px)` 和 `@media (max-width: 1119px)`，
-  UnoCSS 里对应 `<sm:` 和 `<lg:`（没有 `md`）。390px 宽时页面不能横向滚动。
+  只有弹层、抽屉这类跟着窗口走的才用媒体查询，断点固定两个：`@media (max-width: 639px)` 和 `@media (max-width: 1119px)`。
+  360px 宽时页面不能横向滚动。
 
-- **不再用 naive-ui**：小部件都已换成设计系统组件，新写的不要再引入。它只剩剧情播放器的调试页在用。
+- **组件**：新写的小部件用设计系统组件，不要再引入 naive-ui。
 
 ## 测试
 
