@@ -2,17 +2,17 @@
 
 小部件的样式在这个仓库里，合并发布后就生效。首页和模板的样式在 prts.wiki 的页面上，仓库改不到，所以把方案和可以直接粘贴的内容放在这里，由有权限的编辑贴过去。
 
-| 改哪里                | 贴到哪个 wiki 页面                                                            | 需要的权限 | 看哪份文档                                   |
-| --------------------- | ----------------------------------------------------------------------------- | ---------- | -------------------------------------------- |
-| 调用量超过 500 的模板 | [`MediaWiki:Arknights.css`](https://prts.wiki/w/MediaWiki:Arknights.css) 末尾 | 界面管理员 | [templates/README.md](./templates/README.md) |
-| 首页                  | HOME_TARGET                                                                   | HOME_PERM  | [home/README.md](./home/README.md)           |
-| 干员一览等一览页      | 不用改。页面上只有提示框（Cbox2，已是设计系统组件）和小部件，版面由小部件负责 | 无         | 本 PR 的小部件改动                           |
+| 改哪里                | 贴到哪个 wiki 页面                                                                  | 需要的权限    | 看哪份文档                                   |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------- | -------------------------------------------- |
+| 调用量超过 500 的模板 | [`MediaWiki:Arknights.css`](https://prts.wiki/w/MediaWiki:Arknights.css) 末尾       | 界面管理员    | [templates/README.md](./templates/README.md) |
+| 首页                  | [`微件:Mpstyle/newskin`](https://prts.wiki/w/微件:Mpstyle/newskin) 的 `</style>` 前 | `editwidgets` | [home/README.md](./home/README.md)           |
+| 干员一览等一览页      | 不用改。页面上只有提示框（Cbox2，已是设计系统组件）和小部件，版面由小部件负责       | 无            | 小部件的 PR                                  |
 
-两份互不依赖，可以只贴一份，也可以分开贴。每份文档都写了怎么先试再贴、看哪些页面、怎么回退。
+模板和首页两份互不依赖，可以只贴一份，也可以分开贴，对应的文件也在两个 PR 里。每份文档都写了怎么先试再贴、看哪些页面、怎么回退。
 
 ## 统一规则
 
-小部件、首页和模板用同一套规则，数值都来自 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的令牌（`--ak-*`），Arknights 皮肤已经加载，wiki 页面里可以直接用。
+小部件、首页和模板用同一套规则，数值都来自 [PRTS Design](https://github.com/MooncellWiki/prts-design) 的令牌（`--ak-*`），Arknights 皮肤已经加载，皮肤样式和微件里可以直接用。模板自己的 `styles.css` 不行：TemplateStyles 会过滤掉 `margin`、`font-size` 里的 `var()`。
 
 ### 边距
 
@@ -50,6 +50,6 @@
 
 ## 建议的顺序
 
-1. 合并并发布这个 PR，小部件生效。
+1. 合并并发布小部件的几个 PR。
 2. 贴模板那份 CSS。它影响的页面最多，也最容易回退。
-3. 改首页。
+3. 贴首页那份 CSS，再把同样的改动合进 prts-design，免得下次生成微件时被覆盖。
