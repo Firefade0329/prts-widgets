@@ -14,11 +14,12 @@ $color-base: var(--color-base, #eaecf0);
 $color-subtle: var(--color-subtle, #a2a9b1);
 $border-base: var(--border-color-base, #72777d);
 
-$accent-bg: #233566;
-$accent-border: #88a3e8;
-$accent-tab: #a7c0ff;
-$accent-primary: #6a6aff;
-$accent-link: #88a3e8;
+// 设计系统的强调色；没加载设计系统的页面用后面的值（同一套色的暗色取值）
+$accent-bg: var(--ak-accent-muted, rgba(24, 209, 255, 0.3));
+$accent-border: var(--ak-accent, #18d1ff);
+$accent-tab: var(--ak-accent, #18d1ff);
+$accent-primary: var(--ak-accent, #18d1ff);
+$accent-link: var(--ak-link, #5ddcff);
 
 @mixin surface($bg: $bg-base) {
   background: $bg !important;
@@ -86,7 +87,12 @@ $accent-link: #88a3e8;
 }
 
 // 交互控件未选中态：naive-ui 默认暗色与 wiki 调色板不一致，统一为次级背景
-:global(#{$dark} .n-button:not(.n-button--primary-type):not(.n-button--info-type):not(.n-button--success-type):not(.n-button--warning-type):not(.n-button--error-type)),
+:global(
+  #{$dark}
+    .n-button:not(.n-button--primary-type):not(.n-button--info-type):not(
+      .n-button--success-type
+    ):not(.n-button--warning-type):not(.n-button--error-type)
+),
 :global(#{$dark} .n-radio-button),
 :global(#{$dark} .n-checkbox) {
   @include surface($bg-subtle);
@@ -124,12 +130,16 @@ $accent-link: #88a3e8;
 // 这里用同等优先级把容器背景覆盖回来（naive-ui 组件背景由主题配置接管）。
 @mixin wiki-night-container($pref) {
   :global(html.skin-theme-clientpref-#{$pref} body .mw-parser-output #{$dark}),
-  :global(html.skin-theme-clientpref-#{$pref} body .mw-parser-output #{$dark}.n-layout),
-  :global(html.skin-theme-clientpref-#{$pref}
+  :global(
+    html.skin-theme-clientpref-#{$pref} body .mw-parser-output #{$dark}.n-layout
+  ),
+  :global(
+    html.skin-theme-clientpref-#{$pref}
       body
       .mw-parser-output
       #{$dark}.n-layout
-      .n-layout-scroll-container) {
+      .n-layout-scroll-container
+  ) {
     @include surface;
   }
 }

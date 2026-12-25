@@ -8,12 +8,12 @@ export default defineConfig({
     img: "border-solid block align-middle max-w-full h-auto",
   },
   theme: {
+    // 同设计系统（MediaWiki Codex）的断点；没有 md：640 到 1120 之间不再分档，要更细就按小部件自己的宽度排（useWidgetLayout）
     breakpoints: {
       sm: "640px",
-      md: "768px",
-      lg: "1024px",
-      xl: "1280px",
-      "2xl": "1536px",
+      lg: "1120px",
+      xl: "1400px",
+      "2xl": "1680px",
     },
     colors: {
       divider: "#a2a9b1",
