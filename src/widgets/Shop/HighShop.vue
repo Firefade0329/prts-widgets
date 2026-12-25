@@ -552,7 +552,7 @@ const hasReedition = computed(
   gap: 0.3em;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .shop-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -602,7 +602,7 @@ const hasReedition = computed(
 .reedition-skin-name {
   display: inline-block;
   width: 50px;
-  font-size: 12px;
+  font-size: var(--ak-fs-xs);
   line-height: 1.2;
   word-break: break-all;
 }

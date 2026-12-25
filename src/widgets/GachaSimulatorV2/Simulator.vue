@@ -219,7 +219,7 @@ const displayStars = [5, 4, 3, 2];
         <div
           v-show="showPortaits"
           :class="[
-            'grid grid-cols-10 <md:grid-cols-5 <md:grid-rows-2 gap-1',
+            'grid grid-cols-10 <sm:grid-cols-5 <sm:grid-rows-2 gap-1',
             'p-1 max-w-[800px] overflow-hidden',
             'justify-center items-center',
             'bg-gray-700 select-none',

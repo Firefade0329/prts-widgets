@@ -106,7 +106,7 @@ onMounted(() => {
   background-color: gray;
 }
 
-@media screen and (max-width: 540px) {
+@media (max-width: 639px) {
   .block {
     border-width: 1px !important;
     border-style: none;

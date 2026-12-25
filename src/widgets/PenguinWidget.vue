@@ -105,7 +105,7 @@ const selectedStage = ref(stages[0].value);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.18);
 }
 
-@media screen and (max-width: 640px) {
+@media (max-width: 639px) {
   .penguin-widget {
     height: 800px;
   }

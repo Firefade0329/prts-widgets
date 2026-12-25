@@ -1462,8 +1462,7 @@ img {
 :deep(.n-input-number .n-input__input-el) {
   text-align: center;
 }
-@media screen and (max-width: 600px) {
-  /* 当屏幕小于或等于 600px 时应用样式 */
+@media (max-width: 639px) {
   .charListWrapper {
     --charSize: 6px;
   }

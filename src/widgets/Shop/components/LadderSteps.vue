@@ -48,7 +48,7 @@ withDefaults(
   gap: 0.3em;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ladder-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

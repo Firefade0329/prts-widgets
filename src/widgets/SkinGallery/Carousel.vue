@@ -130,7 +130,7 @@ select {
 .sg-carousel-caption a {
   color: var(--sg-link, #36c);
 }
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .sg-carousel-controls {
     flex-wrap: wrap;
   }
