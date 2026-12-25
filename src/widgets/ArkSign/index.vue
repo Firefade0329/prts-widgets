@@ -864,7 +864,7 @@ img {
   color: #ffffff;
   box-sizing: border-box;
   padding: 0 calc(var(--charSize) * 0.5);
-  font-size: max(var(--ak-fs-cjk-min), calc(var(--charSize) * 1.4));
+  font-size: max(12px, calc(var(--charSize) * 1.4));
   line-height: calc(var(--charSize) * 2.2);
   text-align: right;
   overflow: hidden;
